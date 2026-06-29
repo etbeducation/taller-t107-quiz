@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué tipo de docente ABP eres? · Test de roles</title>
+<style>
+  :root{
+    --blue:#0062A0; --green:#6AA84F; --amber:#E8A13A; --purple:#7E57C2;
+    --ink:#2b2b2b; --muted:#6b7280; --bg:#f4f7fa; --card:#ffffff; --line:#e5e9ef;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:linear-gradient(160deg,#eef3f8,#e7f0e6);min-height:100vh;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 10px 30px rgba(20,40,70,.08);padding:28px}
+  h1{font-size:1.7rem;margin:.2em 0 .1em;color:var(--blue);line-height:1.2}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .badge{display:inline-block;background:#eaf2f8;color:var(--blue);font-weight:700;
+    font-size:.78rem;letter-spacing:.04em;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  .roles-intro{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 22px}
+  .ri{display:flex;gap:10px;align-items:flex-start;background:#fafbfc;border:1px solid var(--line);
+    border-radius:12px;padding:10px 12px}
+  .ri .ico{font-size:1.5rem;line-height:1}
+  .ri b{display:block;font-size:.95rem}
+  .ri span{font-size:.82rem;color:var(--muted)}
+  button{font:inherit;cursor:pointer;border:none;border-radius:12px;transition:.15s}
+  .btn-primary{background:var(--blue);color:#fff;font-weight:700;padding:14px 22px;font-size:1.02rem}
+  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-ghost{background:#eef1f5;color:var(--ink);padding:11px 18px;font-weight:600}
+  .btn-ghost:hover{background:#e3e8ef}
+  .progress{height:8px;background:#e7ecf2;border-radius:999px;overflow:hidden;margin-bottom:6px}
+  .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));width:0;transition:.3s}
+  .pmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem;margin-bottom:18px}
+  .q{font-size:1.28rem;font-weight:700;margin:6px 0 18px;color:#1f2937}
+  .opts{display:flex;flex-direction:column;gap:11px}
+  .opt{text-align:left;background:#f7f9fb;border:2px solid var(--line);padding:14px 16px;font-size:1rem;
+    border-radius:13px;display:flex;gap:12px;align-items:center}
+  .opt:hover{border-color:var(--blue);background:#eef5fb;transform:translateY(-1px)}
+  .opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid #cbd5e1;flex:0 0 auto}
+  .nav{display:flex;justify-content:space-between;margin-top:20px}
+  .hidden{display:none}
+  /* results */
+  .resultHero{display:flex;gap:16px;align-items:center;padding:18px;border-radius:16px;color:#fff;margin-bottom:18px}
+  .resultHero .ico{font-size:3rem;line-height:1}
+  .resultHero h2{margin:0;font-size:1.5rem}
+  .resultHero p{margin:.2em 0 0;opacity:.95;font-weight:600}
+  .bars{margin:18px 0}
+  .bar{margin:10px 0}
+  .bar .lab{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600;margin-bottom:4px}
+  .bar .track{height:14px;background:#eef1f5;border-radius:999px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:999px;width:0;transition:.6s}
+  .block{border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin:12px 0;background:#fafbfc}
+  .block h3{margin:.1em 0 .4em;font-size:1.05rem}
+  .block .row{margin:.35em 0;font-size:.95rem}
+  .block .row b{color:var(--blue)}
+  .foot{color:var(--muted);font-size:.82rem;margin-top:22px;text-align:center}
+  @media(max-width:560px){.roles-intro{grid-template-columns:1fr}.q{font-size:1.12rem}}
+  .foot a{color:var(--blue);text-decoration:underline;cursor:pointer}
+  .overlay{position:fixed;inset:0;background:rgba(20,30,45,.55);display:none;align-items:center;
+    justify-content:center;padding:18px;z-index:50}
+  .overlay.open{display:flex}
+  .modal{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:85vh;overflow:auto;
+    padding:24px 24px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .modal h2{margin:.1em 0 .5em;color:var(--blue);font-size:1.25rem}
+  .modal h3{margin:1em 0 .2em;font-size:1rem}
+  .modal p,.modal li{font-size:.92rem;color:#374151}
+  .modal ul{padding-left:1.1em;margin:.3em 0}
+  .modal .x{float:right;background:#eef1f5;border-radius:10px;padding:6px 12px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="app"></div>
+  <p class="foot">Taller T-107 · Aprendizaje Basado en Proyectos mediante tecnologías emergentes · Instrumento de autoconocimiento (no es una evaluación; no hay respuestas correctas).<br>
+  <a onclick="openTerms()">Términos de uso y privacidad</a></p>
+</div>
+
+<div class="overlay" id="termsOverlay" onclick="if(event.target===this)closeTerms()">
+  <div class="modal">
+    <button class="x" onclick="closeTerms()">Cerrar ✕</button>
+    <h2>Términos de uso y privacidad</h2>
+    <h3>Privacidad — no recopilamos datos</h3>
+    <ul>
+      <li>Esta página <b>no recopila, almacena ni comparte datos personales</b>.</li>
+      <li>Todo el procesamiento ocurre <b>en tu dispositivo</b> (en el navegador). Tus respuestas <b>no se envían a ningún servidor</b> y se borran al cerrar o recargar la página.</li>
+      <li>No se usan <b>cookies</b>, ni almacenamiento del navegador, ni rastreadores, ni publicidad.</li>
+      <li>No se requiere registro, correo ni cuenta para usarla.</li>
+    </ul>
+    <h3>Términos de uso</h3>
+    <ul>
+      <li>Es una <b>herramienta educativa de autoconocimiento</b> del taller T-107. <b>No tiene valor diagnóstico ni evaluativo</b>; los resultados son orientativos.</li>
+      <li>Las metáforas de roles se usan con fines formativos. Uso bajo tu propia responsabilidad.</li>
+      <li>Se ofrece &#x201C;tal cual&#x201D;, sin garantías. No sustituye el juicio profesional del docente.</li>
+    </ul>
+    <p style="color:#6b7280;font-size:.82rem;margin-top:1em">Material del taller T-107 · Braxton Puerto Rico. Para uso educativo.</p>
+  </div>
+</div>
+
+<script>
+const ROLES = {
+  mariposario:{name:"Cuidador de Mariposario", ico:"🦋", color:"#E8A13A", tag:"El que cuida y acompaña",
+    desc:"Eres el corazón del salón. Creas un clima seguro donde cada estudiante se atreve a intentar. Priorizas el vínculo, la motivación y la inclusión.",
+    abp:"Garantizas bienestar, pertenencia y voz. Eres clave en la formación de grupos y en sostener la motivación durante todo el proyecto.",
+    cuida:"No dejes que el afecto desplace la estructura y el rigor del contenido.",
+    combina:"Arquitecto", combinaWhy:"para equilibrar calidez con claridad y estructura."},
+  arquitecto:{name:"Arquitecto", ico:"📐", color:"#0062A0", tag:"El que diseña la estructura",
+    desc:"Eres el diseñador. Piensas en objetivos, fases, andamiaje y rúbricas. Tu salón tiene rumbo y claridad.",
+    abp:"Brillas en la fase de planificación: conviertes estándares en preguntas guía, hitos y entregas evaluables.",
+    cuida:"No sobre-estructures; deja espacio para la voz y la exploración del estudiante.",
+    combina:"Hacker", combinaWhy:"para soltar el control y abrir paso a la creatividad."},
+  agricultor:{name:"Agricultor", ico:"🌱", color:"#6AA84F", tag:"El que cultiva el proceso",
+    desc:"Eres el cultivador. Creas las condiciones y confías en el proceso; respetas los ritmos y cosechas a tiempo.",
+    abp:"Facilitas la investigación sostenida y la autonomía. El producto público es tu cosecha.",
+    cuida:"La paciencia necesita hitos: pon entregas parciales para que el proceso no se disperse.",
+    combina:"Arquitecto", combinaWhy:"para darle estructura y calendario al tiempo de cultivo."},
+  hacker:{name:"Hacker", ico:"💻", color:"#7E57C2", tag:"El que innova y experimenta",
+    desc:"Eres el innovador. Experimentas, integras tecnología y no temes equivocarte para mejorar.",
+    abp:"Lideras la integración de tecnologías emergentes (IA, QR/nube) y la iteración creativa.",
+    cuida:"Que la novedad sirva al aprendizaje, no al revés; ancla siempre al estándar.",
+    combina:"Mariposario", combinaWhy:"para no perder el lado humano entre tanta herramienta."}
+};
+
+const Q = [
+ ["Cuando empiezo una unidad nueva, lo primero que hago es…",[
+   ["Diseñar la estructura: objetivos, fases y rúbrica.","arquitecto"],
+   ["Asegurar que el ambiente sea seguro y todos se sientan motivados.","mariposario"],
+   ["Plantear un reto abierto y dejar que la curiosidad guíe.","agricultor"],
+   ["Buscar una herramienta o truco nuevo para hacerlo distinto.","hacker"]]],
+ ["Mi mayor fortaleza como docente es…",[
+   ["La organización y la claridad.","arquitecto"],
+   ["La conexión humana con mis estudiantes.","mariposario"],
+   ["La paciencia para acompañar procesos.","agricultor"],
+   ["La creatividad y la experimentación.","hacker"]]],
+ ["Cuando un proyecto se complica, yo…",[
+   ["Reviso y ajusto el plan paso a paso.","arquitecto"],
+   ["Cuido el ánimo del grupo antes que nada.","mariposario"],
+   ["Confío en el proceso y doy tiempo.","agricultor"],
+   ["Pruebo un enfoque totalmente nuevo.","hacker"]]],
+ ["Lo que más disfruto del ABP es…",[
+   ["Diseñar la pregunta guía y el andamiaje.","arquitecto"],
+   ["Ver crecer la confianza de cada estudiante.","mariposario"],
+   ["Observar cómo florecen las ideas con el tiempo.","agricultor"],
+   ["Integrar tecnología y soluciones ingeniosas.","hacker"]]],
+ ["Mis estudiantes probablemente me describirían como…",[
+   ["Organizado/a y claro/a.","arquitecto"],
+   ["Cercano/a y comprensivo/a.","mariposario"],
+   ["Paciente y constante.","agricultor"],
+   ["Innovador/a y sorprendente.","hacker"]]],
+ ["Frente a la tecnología y la IA, yo…",[
+   ["La integro si encaja en un plan bien estructurado.","arquitecto"],
+   ["La uso si ayuda al bienestar y la inclusión.","mariposario"],
+   ["La adopto poco a poco, observando resultados.","agricultor"],
+   ["Me lanzo a explorarla y a experimentar.","hacker"]]],
+ ["Mi salón ideal se parece a…",[
+   ["Un plano bien trazado, cada cosa en su lugar.","arquitecto"],
+   ["Un invernadero cálido donde todos se sienten seguros.","mariposario"],
+   ["Un huerto donde cada quien crece a su ritmo.","agricultor"],
+   ["Un laboratorio de ideas y prototipos.","hacker"]]],
+ ["Cuando evalúo, me enfoco en…",[
+   ["Criterios claros y rúbricas alineadas.","arquitecto"],
+   ["El progreso personal y el esfuerzo.","mariposario"],
+   ["La evidencia del proceso a lo largo del tiempo.","agricultor"],
+   ["La originalidad y la solución creativa.","hacker"]]],
+ ["Mi forma de dar retroalimentación es…",[
+   ["Estructurada, por criterios.","arquitecto"],
+   ["Empática, cuidando la autoestima.","mariposario"],
+   ["Gradual, sembrando preguntas.","agricultor"],
+   ["Provocadora, retando a iterar.","hacker"]]],
+ ["Lo que me hace sentir realizado/a es…",[
+   ["Un proyecto que funcionó como lo planifiqué.","arquitecto"],
+   ["Un estudiante que recuperó la confianza.","mariposario"],
+   ["Un grupo que aprendió a aprender solo.","agricultor"],
+   ["Una idea nueva que nadie había probado.","hacker"]]],
+ ["Cuando trabajo en equipo con colegas, suelo…",[
+   ["Poner orden y estructura al plan.","arquitecto"],
+   ["Cuidar las relaciones y el clima.","mariposario"],
+   ["Mantener el rumbo con calma.","agricultor"],
+   ["Aportar ideas disruptivas.","hacker"]]],
+ ["Mi frase favorita sería…",[
+   ["“Si está bien diseñado, fluye.”","arquitecto"],
+   ["“Cada estudiante importa.”","mariposario"],
+   ["“Dale tiempo: todo florece.”","agricultor"],
+   ["“¿Y si lo hacemos diferente?”","hacker"]]]
+];
+
+let idx=0, answers=[];
+
+const app=document.getElementById('app');
+const ORDER=["arquitecto","mariposario","agricultor","hacker"];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function intro(){
+  app.innerHTML=`
+   <span class="badge">TEST DE AUTOCONOCIMIENTO</span>
+   <h1>¿Qué tipo de docente de ABP eres?</h1>
+   <p class="sub">Responde 12 preguntas sin pensarlo demasiado: elige la opción que más se parece a ti. Al final descubrirás tu rol predominante entre las cuatro metáforas del salón.</p>
+   <div class="roles-intro">
+     <div class="ri"><span class="ico">📐</span><div><b>Arquitecto</b><span>Diseña la estructura</span></div></div>
+     <div class="ri"><span class="ico">🦋</span><div><b>Cuidador de Mariposario</b><span>Cuida y acompaña</span></div></div>
+     <div class="ri"><span class="ico">🌱</span><div><b>Agricultor</b><span>Cultiva el proceso</span></div></div>
+     <div class="ri"><span class="ico">💻</span><div><b>Hacker</b><span>Innova y experimenta</span></div></div>
+   </div>
+   <button class="btn-primary" onclick="start()">Comenzar el test →</button>`;
+}
+
+function start(){idx=0;answers=[];render();}
+
+function render(){
+  const pct=Math.round((idx)/Q.length*100);
+  const [stem,opts]=Q[idx];
+  const shown=shuffle(opts);
+  app.innerHTML=`
+   <div class="progress"><i style="width:${pct}%"></i></div>
+   <div class="pmeta"><span>Pregunta ${idx+1} de ${Q.length}</span><span>${pct}%</span></div>
+   <div class="q">${stem}</div>
+   <div class="opts" id="opts"></div>
+   <div class="nav">
+     <button class="btn-ghost" ${idx===0?'disabled style="opacity:.4;cursor:default"':''} onclick="back()">← Atrás</button>
+     <span></span>
+   </div>`;
+  const box=document.getElementById('opts');
+  shown.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`<span class="dot"></span><span>${o[0]}</span>`;
+    b.onclick=()=>choose(o[1]);
+    box.appendChild(b);
+  });
+}
+
+function choose(role){answers[idx]=role; if(idx<Q.length-1){idx++;render();} else {results();}}
+function back(){if(idx>0){idx--;render();}}
+
+function results(){
+  const tally={arquitecto:0,mariposario:0,agricultor:0,hacker:0};
+  answers.forEach(r=>tally[r]++);
+  const sorted=ORDER.slice().sort((a,b)=>tally[b]-tally[a]);
+  const top=sorted[0], second=sorted[1];
+  const total=answers.length;
+  const R=ROLES[top];
+  const tie = tally[sorted[0]]===tally[sorted[1]];
+
+  let bars=ORDER.map(k=>{
+    const v=tally[k], p=Math.round(v/total*100);
+    return `<div class="bar"><div class="lab"><span>${ROLES[k].ico} ${ROLES[k].name}</span><span>${p}%</span></div>
+      <div class="track"><div class="fill" style="background:${ROLES[k].color}" data-w="${p}"></div></div></div>`;
+  }).join('');
+
+  app.innerHTML=`
+   <span class="badge">TU RESULTADO</span>
+   <div class="resultHero" style="background:linear-gradient(135deg,${R.color},${shade(R.color)})">
+     <div class="ico">${R.ico}</div>
+     <div><h2>${R.name}</h2><p>${R.tag}</p></div>
+   </div>
+   ${tie?`<p class="sub">Tienes un <b>empate</b> entre dos estilos: combinas lo mejor de ambos. Te mostramos el primero, pero lee también el secundario.</p>`:''}
+   <p style="font-size:1.02rem">${R.desc}</p>
+   <div class="bars">${bars}</div>
+   <div class="block">
+     <h3>${R.ico} En el ABP</h3>
+     <div class="row">${R.abp}</div>
+     <div class="row"><b>Cuida:</b> ${R.cuida}</div>
+     <div class="row"><b>Combínate con el ${R.combina}:</b> ${R.combinaWhy}</div>
+   </div>
+   <div class="block">
+     <h3>Tu estilo secundario: ${ROLES[second].ico} ${ROLES[second].name}</h3>
+     <div class="row">${ROLES[second].desc}</div>
+   </div>
+   <p class="sub" style="margin-top:16px">Ningún rol es mejor que otro. El gran docente de ABP <b>los integra según el momento</b>: diseña como Arquitecto, cultiva como Agricultor, cuida como Mariposario e innova como Hacker.</p>
+   <div class="nav">
+     <button class="btn-ghost" onclick="intro()">↺ Volver al inicio</button>
+     <button class="btn-primary" onclick="start()">Repetir el test</button>
+   </div>`;
+  // animate bars
+  requestAnimationFrame(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'));
+}
+
+function shade(hex){ // darken for gradient
+  const n=parseInt(hex.slice(1),16);
+  let r=(n>>16)-25, g=((n>>8)&255)-25, b=(n&255)-25;
+  r=Math.max(0,r);g=Math.max(0,g);b=Math.max(0,b);
+  return '#'+(r<<16|g<<8|b).toString(16).padStart(6,'0');
+}
+
+function openTerms(){document.getElementById('termsOverlay').classList.add('open');}
+function closeTerms(){document.getElementById('termsOverlay').classList.remove('open');}
+
+intro();
+</script>
+</body>
+</html>
